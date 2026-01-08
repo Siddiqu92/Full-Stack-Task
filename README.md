@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Voice Translation App
 
 A real-time voice recording and translation application built with React, TypeScript, Node.js, and Socket.io. This application allows users to record their voice, convert speech to text using the Web Speech API, and receive real-time translations via WebSocket communication.
@@ -39,7 +38,7 @@ A real-time voice recording and translation application built with React, TypeSc
 
 1. **Clone the repository**
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/Siddiqu92/Full-Stack-Task.git
    cd "Full stack Engineering Task"
    ```
 
@@ -261,7 +260,3 @@ MIT
 ## Author
 
 Built as part of a full-stack engineering assessment.
-
-=======
-# Full-Stack-Task
->>>>>>> 012829075788ad32a3b565e9c9d94e9a14de4276
