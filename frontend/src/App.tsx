@@ -20,37 +20,51 @@ function App() {
   }, [connect, disconnect]);
 
   return (
-    <div className="app">
-      <div className="app-container">
-        <header className="app-header">
-          <h1>🎤 Voice Translation</h1>
-          <p className="subtitle">Record your voice and get real-time translations</p>
-          <div className="connection-status">
-            <span className={`status-indicator ${isConnected ? 'connected' : 'disconnected'}`}>
-              {isConnected ? '🟢 Connected' : '🔴 Disconnected'}
-            </span>
-          </div>
-        </header>
+    <div className="app-shell">
+      <header className="app-header">
+        <div className="title-block">
+          <p className="eyebrow">Realtime voice translation harness</p>
+          <h1>Voice translation workbench</h1>
+          <p className="subtitle">
+            Speak into your microphone to see translations as they happen.
+          </p>
+        </div>
+        <div className="status-block">
+          <span className={`status-dot ${isConnected ? 'ok' : 'warn'}`} />
+          <span className="status-text">
+            {isConnected ? 'Socket connected' : 'Reconnecting...'}
+          </span>
+        </div>
+      </header>
 
-        <main className="app-main">
+      <main className="app-main">
+        <section className="panel">
+          <div className="panel-header">
+            <h2>Recording controls</h2>
+            <div className="panel-subtext">Keep it running while you test socket flow.</div>
+          </div>
           <VoiceRecorder />
-          
-          {translations.length > 0 && (
-            <div className="translations-header">
-              <h2>Translations</h2>
-              <button 
+        </section>
+
+        <section className="panel translations-panel">
+          <div className="panel-header">
+            <div>
+              <h2>Translations stream</h2>
+              <div className="panel-subtext">Translated sentences will appear here once recording starts.</div>
+            </div>
+            {translations.length > 0 && (
+              <button
                 onClick={clearTranslations}
-                className="clear-button"
+                className="text-button"
                 aria-label="Clear all translations"
               >
-                Clear All
+                Clear list
               </button>
-            </div>
-          )}
-
+            )}
+          </div>
           <TranslationDisplay />
-        </main>
-      </div>
+        </section>
+      </main>
     </div>
   );
 }

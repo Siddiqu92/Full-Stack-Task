@@ -5,166 +5,115 @@
 .translations-list {
   display: flex;
   flex-direction: column;
-  gap: 15px;
-  max-height: 500px;
+  gap: 12px;
+  max-height: 520px;
   overflow-y: auto;
-  padding-right: 10px;
+  padding-right: 6px;
 }
 
 .translations-list::-webkit-scrollbar {
   width: 8px;
 }
 
-.translations-list::-webkit-scrollbar-track {
-  background: #f1f1f1;
-  border-radius: 4px;
-}
-
 .translations-list::-webkit-scrollbar-thumb {
-  background: #888;
+  background: #c9ccd3;
   border-radius: 4px;
-}
-
-.translations-list::-webkit-scrollbar-thumb:hover {
-  background: #555;
 }
 
 .translation-item {
-  background: white;
-  border-radius: 12px;
-  padding: 20px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  border-left: 4px solid #667eea;
-  transition: transform 0.2s, box-shadow 0.2s;
-  animation: slideIn 0.3s ease-out;
+  background: #fff;
+  border: 1px solid #dcdfe4;
+  border-radius: 8px;
+  padding: 12px 14px;
 }
 
-.translation-item:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-}
-
-@keyframes slideIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.translation-header {
+.translation-meta {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 15px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid #e0e0e0;
+  margin-bottom: 8px;
+  color: #4a4f58;
+  font-size: 0.92rem;
 }
 
-.language-badge {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  padding: 4px 12px;
-  border-radius: 12px;
-  font-size: 0.85rem;
+.language-tags {
   font-weight: 600;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 
 .timestamp {
-  font-size: 0.85rem;
-  color: #666;
+  color: #6a707c;
 }
 
-.translation-content {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+.text-block {
+  padding: 10px 10px 12px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  line-height: 1.5;
 }
 
-.original-text,
-.translated-text {
-  padding: 12px;
-  border-radius: 8px;
-  line-height: 1.6;
+.text-block:last-child {
+  margin-bottom: 0;
 }
 
-.original-text {
-  background-color: #f5f5f5;
-  color: #333;
+.text-block.original {
+  background: #f5f7fa;
+  color: #24292f;
 }
 
-.translated-text {
-  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
-  color: #1565c0;
-  font-weight: 500;
+.text-block.translated {
+  background: #eef4ff;
+  color: #1f2a44;
+  font-weight: 600;
 }
 
-.original-text strong,
-.translated-text strong {
+.label {
   display: block;
-  margin-bottom: 6px;
-  font-size: 0.9rem;
-  color: #666;
+  font-size: 0.85rem;
+  color: #4a4f58;
+  margin-bottom: 4px;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.02em;
 }
 
 .empty-state {
-  text-align: center;
-  padding: 60px 20px;
-  background: white;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  text-align: left;
+  padding: 26px 20px;
+  background: #fff;
+  border: 1px dashed #c9ccd3;
+  border-radius: 8px;
 }
 
 .empty-state p {
-  font-size: 1.2rem;
-  color: #666;
-  margin-bottom: 10px;
+  font-size: 1.05rem;
+  color: #2c2f36;
+  margin: 0 0 6px;
 }
 
 .empty-hint {
   font-size: 0.95rem !important;
-  color: #999 !important;
-  font-style: italic;
+  color: #5b5f66 !important;
 }
 
 .error-message {
-  padding: 20px;
-  background-color: #ffebee;
-  border: 1px solid #f44336;
+  padding: 18px;
+  background-color: #fff6f6;
+  border: 1px solid #f0c2c2;
   border-radius: 8px;
-  color: #c62828;
-  text-align: center;
-  font-weight: 500;
-  animation: shake 0.5s;
-}
-
-@keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-5px); }
-  75% { transform: translateX(5px); }
+  color: #9c2f2f;
+  text-align: left;
+  font-weight: 600;
 }
 
 @media (max-width: 768px) {
   .translation-item {
-    padding: 15px;
+    padding: 12px;
   }
 
-  .translation-header {
+  .translation-meta {
     flex-direction: column;
     align-items: flex-start;
-    gap: 8px;
-  }
-
-  .original-text,
-  .translated-text {
-    padding: 10px;
-    font-size: 0.9rem;
+    gap: 4px;
   }
 }
 

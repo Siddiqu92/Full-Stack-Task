@@ -10,7 +10,8 @@ const VoiceRecorder: React.FC<VoiceRecorderProps> = () => {
   const [isPaused, setIsPaused] = useState(false);
   const [audioLevel, setAudioLevel] = useState(0);
   const [currentSentence, setCurrentSentence] = useState('');
-  
+  const [elapsedSeconds, setElapsedSeconds] = useState(0);
+
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const audioChunksRef = useRef<Blob[]>([]);
   const streamRef = useRef<MediaStream | null>(null);
@@ -24,6 +25,14 @@ const VoiceRecorder: React.FC<VoiceRecorderProps> = () => {
 
   const { socket, isConnected } = useSocketStore();
   const { setError } = useTranslationStore();
+
+  const formatElapsed = (totalSeconds: number) => {
+    const minutes = Math.floor(totalSeconds / 60)
+      .toString()
+      .padStart(2, '0');
+    const seconds = (totalSeconds % 60).toString().padStart(2, '0');
+    return `${minutes}:${seconds}`;
+  };
 
   // Check if Speech Recognition is available
   const isSpeechRecognitionAvailable = () => {
@@ -122,6 +131,18 @@ const VoiceRecorder: React.FC<VoiceRecorderProps> = () => {
     };
   }, []);
 
+  useEffect(() => {
+    if (!isRecording || isPaused) {
+      return;
+    }
+
+    const timer = setInterval(() => {
+      setElapsedSeconds((prev) => prev + 1);
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, [isRecording, isPaused]);
+
   const startAudioVisualization = (stream: MediaStream) => {
     if (!audioContextRef.current) {
       audioContextRef.current = new AudioContext();
@@ -189,6 +210,7 @@ const VoiceRecorder: React.FC<VoiceRecorderProps> = () => {
       setIsRecording(true);
       setIsPaused(false);
       sentenceBufferRef.current = '';
+      setElapsedSeconds(0);
     } catch (error) {
       console.error('Error starting recording:', error);
       setError('Failed to access microphone. Please check permissions.');
@@ -232,6 +254,7 @@ const VoiceRecorder: React.FC<VoiceRecorderProps> = () => {
     setAudioLevel(0);
     setCurrentSentence('');
     sentenceBufferRef.current = '';
+    setElapsedSeconds(0);
   };
 
   const pauseRecording = () => {
@@ -269,7 +292,7 @@ const VoiceRecorder: React.FC<VoiceRecorderProps> = () => {
     return (
       <div className="voice-recorder">
         <div className="recorder-error">
-          ⚠️ Not connected to server. Please wait for connection...
+          Not connected to server. Waiting for socket to come back up…
         </div>
       </div>
     );
@@ -278,12 +301,19 @@ const VoiceRecorder: React.FC<VoiceRecorderProps> = () => {
   return (
     <div className="voice-recorder">
       <div className="recorder-container">
+        <div className="recorder-topline">
+          <div className="recorder-label">Microphone input</div>
+          <div className={`connection-hint ${isConnected ? 'ok' : 'warn'}`}>
+            {isConnected ? 'Socket connected' : 'Reconnecting...'}
+          </div>
+        </div>
+
         <div className="audio-visualizer">
-          <div 
+          <div
             className="audio-level-bar"
-            style={{ 
-              width: `${Math.min(audioLevel * 2, 100)}%`,
-              opacity: isRecording ? 1 : 0.3
+            style={{
+              width: `${Math.min(audioLevel * 1.5, 100)}%`,
+              opacity: isRecording ? 1 : 0.35,
             }}
           />
         </div>
@@ -292,54 +322,59 @@ const VoiceRecorder: React.FC<VoiceRecorderProps> = () => {
           {!isRecording ? (
             <button
               onClick={startRecording}
-              className="record-button start"
+              className="record-button primary"
               aria-label="Start recording"
             >
-              🎤 Start Recording
+              Start recording
             </button>
           ) : (
             <>
               {isPaused ? (
                 <button
                   onClick={resumeRecording}
-                  className="record-button resume"
+                  className="record-button ghost"
                   aria-label="Resume recording"
                 >
-                  ▶️ Resume
+                  Resume
                 </button>
               ) : (
                 <button
                   onClick={pauseRecording}
-                  className="record-button pause"
+                  className="record-button ghost"
                   aria-label="Pause recording"
                 >
-                  ⏸️ Pause
+                  Pause
                 </button>
               )}
               <button
                 onClick={stopRecording}
-                className="record-button stop"
+                className="record-button danger"
                 aria-label="Stop recording"
               >
-                ⏹️ Stop
+                Stop recording
               </button>
             </>
           )}
         </div>
 
-        {currentSentence && (
-          <div className="current-sentence">
-            <strong>Processing:</strong> {currentSentence}
-          </div>
-        )}
-
         <div className="recorder-status">
           {isRecording && (
-            <span className={`status-badge ${isPaused ? 'paused' : 'recording'}`}>
-              {isPaused ? '⏸️ Paused' : '🔴 Recording...'}
-            </span>
+            <div className="status-row">
+              <span className={`status-dot ${isPaused ? 'paused' : 'recording'}`} />
+              <span className="status-text">
+                {isPaused ? 'Paused' : 'Recording…'} • {formatElapsed(elapsedSeconds)}
+              </span>
+            </div>
           )}
+          {!isRecording && <span className="status-text">Ready to capture audio.</span>}
         </div>
+
+        {currentSentence && (
+          <div className="current-sentence">
+            <div className="current-label">Processing</div>
+            <div className="current-text">{currentSentence}</div>
+          </div>
+        )}
       </div>
     </div>
   );

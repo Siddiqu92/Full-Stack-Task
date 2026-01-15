@@ -429,17 +429,14 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #f7f7f8;
   min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
+  padding: 32px 20px 40px;
 }
 
 #root {
   width: 100%;
-  max-width: 800px;
+  max-width: 960px;
 }
 
 code {
@@ -656,37 +653,51 @@ function App() {
   }, [connect, disconnect]);
 
   return (
-    <div className="app">
-      <div className="app-container">
-        <header className="app-header">
-          <h1>🎤 Voice Translation</h1>
-          <p className="subtitle">Record your voice and get real-time translations</p>
-          <div className="connection-status">
-            <span className={`status-indicator ${isConnected ? 'connected' : 'disconnected'}`}>
-              {isConnected ? '🟢 Connected' : '🔴 Disconnected'}
-            </span>
-          </div>
-        </header>
+    <div className="app-shell">
+      <header className="app-header">
+        <div className="title-block">
+          <p className="eyebrow">Realtime voice translation harness</p>
+          <h1>Voice translation workbench</h1>
+          <p className="subtitle">
+            Speak into your microphone to see translations as they happen.
+          </p>
+        </div>
+        <div className="status-block">
+          <span className={`status-dot ${isConnected ? 'ok' : 'warn'}`} />
+          <span className="status-text">
+            {isConnected ? 'Socket connected' : 'Reconnecting...'}
+          </span>
+        </div>
+      </header>
 
-        <main className="app-main">
+      <main className="app-main">
+        <section className="panel">
+          <div className="panel-header">
+            <h2>Recording controls</h2>
+            <div className="panel-subtext">Keep it running while you test socket flow.</div>
+          </div>
           <VoiceRecorder />
-          
-          {translations.length > 0 && (
-            <div className="translations-header">
-              <h2>Translations</h2>
-              <button 
+        </section>
+
+        <section className="panel translations-panel">
+          <div className="panel-header">
+            <div>
+              <h2>Translations stream</h2>
+              <div className="panel-subtext">Translated sentences will appear here once recording starts.</div>
+            </div>
+            {translations.length > 0 && (
+              <button
                 onClick={clearTranslations}
-                className="clear-button"
+                className="text-button"
                 aria-label="Clear all translations"
               >
-                Clear All
+                Clear list
               </button>
-            </div>
-          )}
-
+            )}
+          </div>
           <TranslationDisplay />
-        </main>
-      </div>
+        </section>
+      </main>
     </div>
   );
 }
@@ -696,114 +707,129 @@ export default App;
 
 ##### File 13: `frontend/src/App.css`
 ```css
-.app {
+.app-shell {
   width: 100%;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.app-container {
-  background: white;
-  border-radius: 20px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-  padding: 40px;
-  width: 100%;
-  max-width: 800px;
+  color: #111;
 }
 
 .app-header {
-  text-align: center;
-  margin-bottom: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 10px 4px 6px;
+  margin-bottom: 28px;
 }
 
-.app-header h1 {
-  font-size: 2.5rem;
-  color: #333;
-  margin-bottom: 10px;
+.title-block h1 {
+  margin: 4px 0 6px;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.eyebrow {
+  font-size: 0.9rem;
+  color: #5b5b66;
+  margin: 0 0 2px 3px;
 }
 
 .subtitle {
-  color: #666;
-  font-size: 1.1rem;
-  margin-bottom: 20px;
+  color: #3d3d45;
+  font-size: 1rem;
+  max-width: 620px;
+  line-height: 1.5;
 }
 
-.connection-status {
-  display: flex;
-  justify-content: center;
+.status-block {
+  display: inline-flex;
   align-items: center;
   gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid #dcdfe4;
+  border-radius: 8px;
+  background: #fbfbfc;
 }
 
-.status-indicator {
-  font-size: 0.9rem;
-  padding: 6px 12px;
-  border-radius: 20px;
-  font-weight: 500;
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
 }
 
-.status-indicator.connected {
-  background-color: #d4edda;
-  color: #155724;
+.status-dot.ok {
+  background: #1a7f37;
 }
 
-.status-indicator.disconnected {
-  background-color: #f8d7da;
-  color: #721c24;
+.status-dot.warn {
+  background: #b33a3a;
+}
+
+.status-text {
+  font-size: 0.95rem;
+  color: #1f2328;
 }
 
 .app-main {
   display: flex;
   flex-direction: column;
-  gap: 30px;
+  gap: 18px;
 }
 
-.translations-header {
+.panel {
+  background: #ffffff;
+  border: 1px solid #dcdfe4;
+  border-radius: 8px;
+  padding: 18px 20px;
+}
+
+.panel-header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  margin-top: 20px;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
 }
 
-.translations-header h2 {
-  font-size: 1.5rem;
-  color: #333;
+.panel-header h2 {
+  font-size: 1.15rem;
+  margin: 0 0 2px;
+  color: #111;
 }
 
-.clear-button {
-  background-color: #dc3545;
-  color: white;
-  border: none;
-  padding: 8px 16px;
-  border-radius: 8px;
+.panel-subtext {
+  font-size: 0.95rem;
+  color: #4a4f58;
+}
+
+.text-button {
+  background: #1f6feb;
+  color: #fff;
+  border: 1px solid #1f6feb;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 0.95rem;
   cursor: pointer;
-  font-size: 0.9rem;
-  transition: background-color 0.2s;
 }
 
-.clear-button:hover {
-  background-color: #c82333;
-}
-
-.clear-button:active {
-  transform: scale(0.98);
+.text-button:hover {
+  background: #1456c4;
+  border-color: #1456c4;
 }
 
 @media (max-width: 768px) {
-  .app-container {
-    padding: 20px;
-  }
-
-  .app-header h1 {
-    font-size: 2rem;
-  }
-
-  .translations-header {
+  .app-header {
     flex-direction: column;
     align-items: flex-start;
-    gap: 10px;
+  }
+
+  .status-block {
+    order: -1;
+  }
+
+  .panel {
+    padding: 16px 16px 18px;
   }
 }
 ```
@@ -826,6 +852,7 @@ const VoiceRecorder: React.FC<VoiceRecorderProps> = () => {
   const [isPaused, setIsPaused] = useState(false);
   const [audioLevel, setAudioLevel] = useState(0);
   const [currentSentence, setCurrentSentence] = useState('');
+  const [elapsedSeconds, setElapsedSeconds] = useState(0);
   
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const audioChunksRef = useRef<Blob[]>([]);
@@ -840,6 +867,14 @@ const VoiceRecorder: React.FC<VoiceRecorderProps> = () => {
 
   const { socket, isConnected } = useSocketStore();
   const { setError } = useTranslationStore();
+
+  const formatElapsed = (totalSeconds: number) => {
+    const minutes = Math.floor(totalSeconds / 60)
+      .toString()
+      .padStart(2, '0');
+    const seconds = (totalSeconds % 60).toString().padStart(2, '0');
+    return `${minutes}:${seconds}`;
+  };
 
   const isSpeechRecognitionAvailable = () => {
     return 'webkitSpeechRecognition' in window || 'SpeechRecognition' in window;
@@ -929,6 +964,18 @@ const VoiceRecorder: React.FC<VoiceRecorderProps> = () => {
     };
   }, []);
 
+  useEffect(() => {
+    if (!isRecording || isPaused) {
+      return;
+    }
+
+    const timer = setInterval(() => {
+      setElapsedSeconds((prev) => prev + 1);
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, [isRecording, isPaused]);
+
   const startAudioVisualization = (stream: MediaStream) => {
     if (!audioContextRef.current) {
       audioContextRef.current = new AudioContext();
@@ -990,6 +1037,7 @@ const VoiceRecorder: React.FC<VoiceRecorderProps> = () => {
       setIsRecording(true);
       setIsPaused(false);
       sentenceBufferRef.current = '';
+      setElapsedSeconds(0);
     } catch (error) {
       console.error('Error starting recording:', error);
       setError('Failed to access microphone. Please check permissions.');
@@ -1028,6 +1076,7 @@ const VoiceRecorder: React.FC<VoiceRecorderProps> = () => {
     setAudioLevel(0);
     setCurrentSentence('');
     sentenceBufferRef.current = '';
+    setElapsedSeconds(0);
   };
 
   const pauseRecording = () => {
@@ -1062,7 +1111,7 @@ const VoiceRecorder: React.FC<VoiceRecorderProps> = () => {
     return (
       <div className="voice-recorder">
         <div className="recorder-error">
-          ⚠️ Not connected to server. Please wait for connection...
+          Not connected to server. Waiting for socket to come back up…
         </div>
       </div>
     );
@@ -1071,12 +1120,19 @@ const VoiceRecorder: React.FC<VoiceRecorderProps> = () => {
   return (
     <div className="voice-recorder">
       <div className="recorder-container">
+        <div className="recorder-topline">
+          <div className="recorder-label">Microphone input</div>
+          <div className={`connection-hint ${isConnected ? 'ok' : 'warn'}`}>
+            {isConnected ? 'Socket connected' : 'Reconnecting...'}
+          </div>
+        </div>
+
         <div className="audio-visualizer">
-          <div 
+          <div
             className="audio-level-bar"
-            style={{ 
-              width: `${Math.min(audioLevel * 2, 100)}%`,
-              opacity: isRecording ? 1 : 0.3
+            style={{
+              width: `${Math.min(audioLevel * 1.5, 100)}%`,
+              opacity: isRecording ? 1 : 0.35,
             }}
           />
         </div>
@@ -1085,54 +1141,59 @@ const VoiceRecorder: React.FC<VoiceRecorderProps> = () => {
           {!isRecording ? (
             <button
               onClick={startRecording}
-              className="record-button start"
+              className="record-button primary"
               aria-label="Start recording"
             >
-              🎤 Start Recording
+              Start recording
             </button>
           ) : (
             <>
               {isPaused ? (
                 <button
                   onClick={resumeRecording}
-                  className="record-button resume"
+                  className="record-button ghost"
                   aria-label="Resume recording"
                 >
-                  ▶️ Resume
+                  Resume
                 </button>
               ) : (
                 <button
                   onClick={pauseRecording}
-                  className="record-button pause"
+                  className="record-button ghost"
                   aria-label="Pause recording"
                 >
-                  ⏸️ Pause
+                  Pause
                 </button>
               )}
               <button
                 onClick={stopRecording}
-                className="record-button stop"
+                className="record-button danger"
                 aria-label="Stop recording"
               >
-                ⏹️ Stop
+                Stop recording
               </button>
             </>
           )}
         </div>
 
-        {currentSentence && (
-          <div className="current-sentence">
-            <strong>Processing:</strong> {currentSentence}
-          </div>
-        )}
-
         <div className="recorder-status">
           {isRecording && (
-            <span className={`status-badge ${isPaused ? 'paused' : 'recording'}`}>
-              {isPaused ? '⏸️ Paused' : '🔴 Recording...'}
-            </span>
+            <div className="status-row">
+              <span className={`status-dot ${isPaused ? 'paused' : 'recording'}`} />
+              <span className="status-text">
+                {isPaused ? 'Paused' : 'Recording…'} • {formatElapsed(elapsedSeconds)}
+              </span>
+            </div>
           )}
+          {!isRecording && <span className="status-text">Ready to capture audio.</span>}
         </div>
+
+        {currentSentence && (
+          <div className="current-sentence">
+            <div className="current-label">Processing</div>
+            <div className="current-text">{currentSentence}</div>
+          </div>
+        )}
       </div>
     </div>
   );
@@ -1150,17 +1211,46 @@ export default VoiceRecorder;
 .recorder-container {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  padding: 30px;
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-  border-radius: 15px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  gap: 14px;
+  padding: 18px 20px;
+  background: #fafbfc;
+  border: 1px solid #dcdfe4;
+  border-radius: 8px;
+}
+
+.recorder-topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.95rem;
+  color: #2c2f36;
+}
+
+.recorder-label {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.connection-hint {
+  font-size: 0.9rem;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid #dcdfe4;
+  background: #fff;
+}
+
+.connection-hint.ok {
+  color: #1a7f37;
+}
+
+.connection-hint.warn {
+  color: #b33a3a;
 }
 
 .audio-visualizer {
   width: 100%;
-  height: 8px;
-  background-color: #e0e0e0;
+  height: 10px;
+  background-color: #e9ebef;
   border-radius: 4px;
   overflow: hidden;
   position: relative;
@@ -1168,143 +1258,128 @@ export default VoiceRecorder;
 
 .audio-level-bar {
   height: 100%;
-  background: linear-gradient(90deg, #4caf50, #8bc34a, #ffeb3b, #ff9800, #f44336);
-  transition: width 0.1s ease-out, opacity 0.3s;
+  background: #1f6feb;
+  transition: width 0.1s ease-out, opacity 0.2s;
   border-radius: 4px;
 }
 
 .recorder-controls {
   display: flex;
-  justify-content: center;
-  gap: 15px;
+  justify-content: flex-start;
+  gap: 10px;
   flex-wrap: wrap;
 }
 
 .record-button {
-  padding: 15px 30px;
-  font-size: 1.1rem;
+  padding: 12px 16px;
+  font-size: 1rem;
   font-weight: 600;
-  border: none;
-  border-radius: 12px;
+  border-radius: 6px;
   cursor: pointer;
-  transition: all 0.2s;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  min-width: 150px;
+  border: 1px solid transparent;
+  background: #eef2f7;
+  color: #1f2328;
+}
+
+.record-button.primary {
+  background: #1f6feb;
+  color: #fff;
+  border-color: #1f6feb;
+}
+
+.record-button.ghost {
+  background: #ffffff;
+  border-color: #c9ccd3;
+  color: #1f2328;
+}
+
+.record-button.danger {
+  background: #b33a3a;
+  color: #fff;
+  border-color: #b33a3a;
 }
 
 .record-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
-}
-
-.record-button:active {
-  transform: translateY(0);
-}
-
-.record-button.start {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-}
-
-.record-button.start:hover {
-  background: linear-gradient(135deg, #5568d3 0%, #653a8f 100%);
-}
-
-.record-button.pause {
-  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-  color: white;
-}
-
-.record-button.pause:hover {
-  background: linear-gradient(135deg, #e081e8 0%, #e4465a 100%);
-}
-
-.record-button.resume {
-  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-  color: white;
-}
-
-.record-button.resume:hover {
-  background: linear-gradient(135deg, #3d9be8 0%, #00d9e8 100%);
-}
-
-.record-button.stop {
-  background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
-  color: white;
-}
-
-.record-button.stop:hover {
-  background: linear-gradient(135deg, #e85f8a 0%, #e8d030 100%);
+  filter: brightness(0.96);
 }
 
 .current-sentence {
-  padding: 15px;
-  background: white;
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px dashed #c9ccd3;
   border-radius: 8px;
-  border-left: 4px solid #667eea;
+  background: #fff;
   font-size: 0.95rem;
-  color: #333;
-  min-height: 50px;
-  display: flex;
-  align-items: center;
-}
-
-.current-sentence strong {
-  color: #667eea;
-  margin-right: 8px;
 }
 
 .recorder-status {
   display: flex;
-  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
 }
 
-.status-badge {
-  padding: 8px 16px;
-  border-radius: 20px;
-  font-size: 0.9rem;
-  font-weight: 500;
+.status-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
-.status-badge.recording {
-  background-color: #ffebee;
-  color: #c62828;
-  animation: pulse 2s infinite;
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
 }
 
-.status-badge.paused {
-  background-color: #fff3e0;
-  color: #e65100;
+.status-dot.recording {
+  background: #c62828;
 }
 
-@keyframes pulse {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.7;
-  }
+.status-dot.paused {
+  background: #c2a014;
+}
+
+.status-text {
+  font-size: 0.95rem;
+  color: #2b2f36;
+}
+
+.current-label {
+  color: #4a4f58;
+  font-weight: 600;
+}
+
+.current-text {
+  color: #111;
+  line-height: 1.4;
 }
 
 .recorder-error {
-  padding: 20px;
-  background-color: #fff3cd;
-  border: 1px solid #ffc107;
+  padding: 18px 16px;
+  background-color: #fff6e0;
+  border: 1px solid #e9d5a1;
   border-radius: 8px;
-  color: #856404;
-  text-align: center;
-  font-weight: 500;
+  color: #665119;
+  text-align: left;
+  font-weight: 600;
 }
 
 @media (max-width: 768px) {
   .recorder-container {
-    padding: 20px;
+    padding: 16px;
   }
 
-  .record-button {
-    min-width: 120px;
-    padding: 12px 24px;
-    font-size: 1rem;
+  .recorder-topline {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .current-sentence {
+    grid-template-columns: 1fr;
   }
 }
 ```
@@ -1317,11 +1392,15 @@ import './TranslationDisplay.css';
 const TranslationDisplay: React.FC = () => {
   const { translations, error } = useTranslationStore();
 
+  const formatTime = (timestamp: number) => {
+    return new Date(timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  };
+
   if (error) {
     return (
       <div className="translation-display">
         <div className="error-message">
-          ⚠️ {error}
+          {error}
         </div>
       </div>
     );
@@ -1331,8 +1410,8 @@ const TranslationDisplay: React.FC = () => {
     return (
       <div className="translation-display">
         <div className="empty-state">
-          <p>🎯 No translations yet</p>
-          <p className="empty-hint">Start recording to see translations appear here in real-time!</p>
+          <p>Waiting for audio input…</p>
+          <p className="empty-hint">Translated sentences will appear here once recording starts.</p>
         </div>
       </div>
     );
@@ -1343,19 +1422,19 @@ const TranslationDisplay: React.FC = () => {
       <div className="translations-list">
         {translations.map((translation) => (
           <div key={translation.id} className="translation-item">
-            <div className="translation-header">
-              <span className="language-badge">{translation.targetLanguage.toUpperCase()}</span>
-              <span className="timestamp">
-                {new Date(translation.timestamp).toLocaleTimeString()}
+            <div className="translation-meta">
+              <span className="timestamp">[{formatTime(translation.timestamp)}]</span>
+              <span className="language-tags">
+                EN → {translation.targetLanguage.toUpperCase()}
               </span>
             </div>
-            <div className="translation-content">
-              <div className="original-text">
-                <strong>Original:</strong> {translation.original}
-              </div>
-              <div className="translated-text">
-                <strong>Translated:</strong> {translation.translated}
-              </div>
+            <div className="text-block original">
+              <span className="label">Original</span>
+              <p>{translation.original}</p>
+            </div>
+            <div className="text-block translated">
+              <span className="label">Translated</span>
+              <p>{translation.translated}</p>
             </div>
           </div>
         ))}
@@ -1376,166 +1455,115 @@ export default TranslationDisplay;
 .translations-list {
   display: flex;
   flex-direction: column;
-  gap: 15px;
-  max-height: 500px;
+  gap: 12px;
+  max-height: 520px;
   overflow-y: auto;
-  padding-right: 10px;
+  padding-right: 6px;
 }
 
 .translations-list::-webkit-scrollbar {
   width: 8px;
 }
 
-.translations-list::-webkit-scrollbar-track {
-  background: #f1f1f1;
-  border-radius: 4px;
-}
-
 .translations-list::-webkit-scrollbar-thumb {
-  background: #888;
+  background: #c9ccd3;
   border-radius: 4px;
-}
-
-.translations-list::-webkit-scrollbar-thumb:hover {
-  background: #555;
 }
 
 .translation-item {
-  background: white;
-  border-radius: 12px;
-  padding: 20px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  border-left: 4px solid #667eea;
-  transition: transform 0.2s, box-shadow 0.2s;
-  animation: slideIn 0.3s ease-out;
+  background: #fff;
+  border: 1px solid #dcdfe4;
+  border-radius: 8px;
+  padding: 12px 14px;
 }
 
-.translation-item:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-}
-
-@keyframes slideIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.translation-header {
+.translation-meta {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 15px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid #e0e0e0;
+  margin-bottom: 8px;
+  color: #4a4f58;
+  font-size: 0.92rem;
 }
 
-.language-badge {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  padding: 4px 12px;
-  border-radius: 12px;
-  font-size: 0.85rem;
+.language-tags {
   font-weight: 600;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 
 .timestamp {
-  font-size: 0.85rem;
-  color: #666;
+  color: #6a707c;
 }
 
-.translation-content {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+.text-block {
+  padding: 10px 10px 12px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  line-height: 1.5;
 }
 
-.original-text,
-.translated-text {
-  padding: 12px;
-  border-radius: 8px;
-  line-height: 1.6;
+.text-block:last-child {
+  margin-bottom: 0;
 }
 
-.original-text {
-  background-color: #f5f5f5;
-  color: #333;
+.text-block.original {
+  background: #f5f7fa;
+  color: #24292f;
 }
 
-.translated-text {
-  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
-  color: #1565c0;
-  font-weight: 500;
+.text-block.translated {
+  background: #eef4ff;
+  color: #1f2a44;
+  font-weight: 600;
 }
 
-.original-text strong,
-.translated-text strong {
+.label {
   display: block;
-  margin-bottom: 6px;
-  font-size: 0.9rem;
-  color: #666;
+  font-size: 0.85rem;
+  color: #4a4f58;
+  margin-bottom: 4px;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.02em;
 }
 
 .empty-state {
-  text-align: center;
-  padding: 60px 20px;
-  background: white;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  text-align: left;
+  padding: 26px 20px;
+  background: #fff;
+  border: 1px dashed #c9ccd3;
+  border-radius: 8px;
 }
 
 .empty-state p {
-  font-size: 1.2rem;
-  color: #666;
-  margin-bottom: 10px;
+  font-size: 1.05rem;
+  color: #2c2f36;
+  margin: 0 0 6px;
 }
 
 .empty-hint {
   font-size: 0.95rem !important;
-  color: #999 !important;
-  font-style: italic;
+  color: #5b5f66 !important;
 }
 
 .error-message {
-  padding: 20px;
-  background-color: #ffebee;
-  border: 1px solid #f44336;
+  padding: 18px;
+  background-color: #fff6f6;
+  border: 1px solid #f0c2c2;
   border-radius: 8px;
-  color: #c62828;
-  text-align: center;
-  font-weight: 500;
-  animation: shake 0.5s;
-}
-
-@keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-5px); }
-  75% { transform: translateX(5px); }
+  color: #9c2f2f;
+  text-align: left;
+  font-weight: 600;
 }
 
 @media (max-width: 768px) {
   .translation-item {
-    padding: 15px;
+    padding: 12px;
   }
 
-  .translation-header {
+  .translation-meta {
     flex-direction: column;
     align-items: flex-start;
-    gap: 8px;
-  }
-
-  .original-text,
-  .translated-text {
-    padding: 10px;
-    font-size: 0.9rem;
+    gap: 4px;
   }
 }
 ```
@@ -1555,7 +1583,7 @@ npm run dev
 2. Frontend port 5173 pe chal raha hai
 3. Browser mein http://localhost:5173 open karein
 4. Microphone permission allow karein
-5. "Start Recording" click karein
+5. "Start recording" click karein
 6. Bol kar test karein
 
 ---
