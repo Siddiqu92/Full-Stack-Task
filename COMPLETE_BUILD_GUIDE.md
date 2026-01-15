@@ -214,10 +214,35 @@ const io = new Server(httpServer, {
 app.use(cors());
 app.use(express.json());
 
-// Translation function (mocked)
+// Translation function
+// Currently uses mock translation. To use OpenAI API:
+// 1. Install: npm install openai
+// 2. Add OPENAI_API_KEY to .env
+// 3. Replace this function with:
+//
+// import OpenAI from 'openai';
+// const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+//
+// async function translateText(text, targetLanguage = 'es') {
+//   const response = await openai.chat.completions.create({
+//     model: 'gpt-3.5-turbo',
+//     messages: [{
+//       role: 'user',
+//       content: `Translate the following text to ${targetLanguage}: ${text}`
+//     }],
+//     temperature: 0.3,
+//   });
+//   return {
+//     original: text,
+//     translated: response.choices[0].message.content,
+//     targetLanguage
+//   };
+// }
 async function translateText(text, targetLanguage = 'es') {
+  // Simulate API delay
   await new Promise(resolve => setTimeout(resolve, 500));
   
+  // Mock translation - replace with actual API call in production
   return {
     original: text,
     translated: `[${targetLanguage.toUpperCase()}] ${text}`,
@@ -480,7 +505,7 @@ export const useTranslationStore = create<TranslationState>((set) => ({
     
     set((state) => ({
       translations: [...state.translations, translation],
-      error: null,
+      error: null, // Clear error on successful translation
     }));
   },
 
@@ -490,6 +515,7 @@ export const useTranslationStore = create<TranslationState>((set) => ({
 
   setError: (error) => {
     set({ error });
+    // Auto-clear error after 5 seconds
     setTimeout(() => {
       set({ error: null });
     }, 5000);
@@ -522,6 +548,7 @@ export const useSocketStore = create<SocketState>((set, get) => {
     error: null,
 
     connect: () => {
+      // Don't reconnect if already connected
       if (get().isConnected && socketInstance) {
         return;
       }
@@ -552,11 +579,13 @@ export const useSocketStore = create<SocketState>((set, get) => {
         });
       });
 
+      // Listen for translation results
       socketInstance.on('translation-result', (data) => {
         console.log('Translation received:', data);
         useTranslationStore.getState().addTranslation(data);
       });
 
+      // Listen for translation errors
       socketInstance.on('translation-error', (error) => {
         console.error('Translation error:', error);
         useTranslationStore.getState().setError(error.error);
@@ -646,7 +675,10 @@ function App() {
   const { connect, disconnect, isConnected } = useSocketStore();
 
   useEffect(() => {
+    // Connect to socket when app loads
     connect();
+
+    // Cleanup on unmount
     return () => {
       disconnect();
     };

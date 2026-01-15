@@ -1,16 +1,15 @@
-<<<<<<< HEAD
 # Voice Translation App
 
 A real-time voice recording and translation application built with React, TypeScript, Node.js, and Socket.io. This application allows users to record their voice, convert speech to text using the Web Speech API, and receive real-time translations via WebSocket communication.
 
 ## Features
 
--  **Real-time Voice Recording**: Record audio using the browser's MediaRecorder API
--  **Speech-to-Text**: Convert spoken words to text using the Web Speech API
--  **Real-time Translation**: Get instant translations via WebSocket connection
--  **Audio Visualization**: Visual feedback of audio levels during recording
--  **Modern UI**: Clean, responsive interface with smooth animations
--  **State Management**: Efficient state management using Zustand
+- **Real-time Voice Recording**: Record audio using the browser's MediaRecorder API
+- **Speech-to-Text**: Convert spoken words to text using the Web Speech API
+- **Real-time Translation**: Get instant translations via WebSocket connection
+- **Audio Visualization**: Visual feedback of audio levels during recording
+- **Modern UI**: Clean, responsive interface with smooth animations
+- **State Management**: Efficient state management using Zustand
 - **Error Handling**: Comprehensive error handling and user feedback
 
 ## Tech Stack
@@ -261,7 +260,4 @@ MIT
 ## Author
 
 Built as part of a full-stack engineering assessment.
-=======
-# Full-Stack-Task
->>>>>>> 012829075788ad32a3b565e9c9d94e9a14de4276
 
